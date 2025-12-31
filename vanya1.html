@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Memory of Rivanya Azzalea Hasari</title>
+
+  <link rel="shortcut icon" href="./luppy/luppy.jpg" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg1: #FFF1F8;
+      --bg2: #FFF8F1;
+      --accent: #FF8DBA;
+      --accent2: #FFD6E7;
+      --card: #FFFFFF;
+      --muted: #6b6b6b;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Baloo 2', cursive;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      min-height: 100vh;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .app {
+      width: 100%;
+      max-width: 1000px;
+      background: transparent;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      text-align: center;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--accent), #FFD39E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(255, 140, 186, 0.15);
+      transform: rotate(-5deg);
+    }
+    .logo h1 {
+      margin: 0;
+      color: white;
+      font-size: 24px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+    p.lead {
+      margin: 4px 0 0 0;
+      color: var(--muted);
+    }
+
+    .months {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+      margin: 16px 0;
+      scroll-behavior: smooth;
+    }
+    .month {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 8px 14px;
+      min-width: 100px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+      flex-shrink: 0;
+    }
+    .month.active {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      border: 2px solid rgba(255, 140, 186, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), var(--card));
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+    .card .title {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .photos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .slot {
+      width: 30%;
+      background: #fff;
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 100px;
+    }
+    .thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+    }
+    .remove {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      text-align: center;
+      line-height: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--accent);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      gap: 10px;
+    }
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .btn.secondary {
+      background: white;
+      color: var(--accent);
+      border: 2px dashed rgba(255, 140, 186, 0.35);
+    }
+    input[type=file] {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal.open {
+      display: flex;
+    }
+    .modal img {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 700px) {
+      .slot {
+        width: 45%;
+      }
+      header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <div class="logo"><h1>Riv</h1></div>
+        <div>
+          <h2>Memory of Rivanya Azzalea Hasari</h2>
+          <p class="lead">Kumpulan memori lucu penuh warna untuk anak perempuan!</p>
+        </div>
+      </div>
+      <div style="width:90px;height:90px;">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#FFD6E7"/>
+              <stop offset="1" stop-color="#FF8DBA"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="url(#g1)" stroke="#fff" stroke-width="4"/>
+          <circle cx="60" cy="62" r="28" fill="#FFF5F9"/>
+          <path d="M34 55c6-18 46-18 56 0v18c-10-18-50-18-56 0z" fill="#4C2B8A"/>
+          <circle cx="50" cy="64" r="3" fill="#322"/>
+          <circle cx="70" cy="64" r="3" fill="#322"/>
+          <path d="M50 74 q10 8 20 0" stroke="#322" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <g transform="translate(86,40)">
+            <ellipse rx="9" ry="6" fill="#FF6FA3"/>
+            <ellipse rx="9" ry="6" cx="18" fill="#FFB0D1"/>
+            <circle cx="9" cy="0" r="4" fill="#FFF"/>
+          </g>
+        </svg>
+      </div>
+    </header>
+
+    <div class="months" id="months"></div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="title" id="cardTitle">Bulan</div>
+        <div class="photos" id="photos"></div>
+        <div class="controls">
+          <label class="btn secondary">Tambah Foto<input type="file" id="fileInput" accept="image/*" multiple></label>
+          <button class="btn" id="clearBtn">Kosongkan Bulan</button>
+          <div id="countInfo" style="color:var(--muted);font-size:13px;">0/5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="modal"><img id="modalImg"><div style="text-align:center;margin-top:10px;"><button class="btn" id="closeModal">Tutup</button></div></div>
+  </div>
+
+  <script>
+    const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const monthsEl = document.getElementById('months');
+    const photosEl = document.getElementById('photos');
+    const cardTitle = document.getElementById('cardTitle');
+    const fileInput = document.getElementById('fileInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const countInfo = document.getElementById('countInfo');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    let current = 0;
+
+    function renderMonths() {
+      monthsEl.innerHTML = '';
+      months.forEach((m, i) => {
+        const el = document.createElement('div');
+        el.className = 'month' + (i === current ? ' active' : '');
+        el.textContent = m;
+        el.addEventListener('click', () => {
+          current = i;
+          render();
+        });
+        monthsEl.appendChild(el);
+      });
+    }
+
+    function storageKey(i) {
+      return 'memori_bulan_' + i;
+    }
+
+    function loadPhotos(i) {
+      const raw = localStorage.getItem(storageKey(i));
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function savePhotos(i, arr) {
+      localStorage.setItem(storageKey(i), JSON.stringify(arr));
+    }
+
+    function render() {
+      renderMonths();
+      cardTitle.textContent = months[current];
+      const arr = loadPhotos(current);
+      photosEl.innerHTML = '';
+      countInfo.textContent = arr.length + '/5';
+      for (let s = 0; s < 5; s++) {
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        if (arr[s]) {
+          const img = document.createElement('img');
+          img.className = 'thumb';
+          img.src = arr[s];
+          img.addEventListener('click', () => {
+            modal.classList.add('open');
+            modalImg.src = arr[s];
+          });
+          const rem = document.createElement('div');
+          rem.className = 'remove';
+          rem.textContent = '×';
+          rem.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            arr.splice(s, 1);
+            savePhotos(current, arr);
+            render();
+          });
+          slot.appendChild(img);
+          slot.appendChild(rem);
+        } else {
+          const txt = document.createElement('div');
+          txt.textContent = 'Kosong';
+          txt.style.color = 'var(--muted)';
+          slot.appendChild(txt);
+        }
+        photosEl.appendChild(slot);
+      }
+    }
+
+    fileInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files).slice(0, 5);
+      const arr = loadPhotos(current);
+      const space = 5 - arr.length;
+      for (const f of files.slice(0, space)) {
+        const data = await toDataURL(f);
+        arr.push(data);
+      }
+      savePhotos(current, arr);
+      render();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      if (confirm('Kosongkan semua foto bulan ini?')) {
+        savePhotos(current, []);
+        render();
+      }
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    function toDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
